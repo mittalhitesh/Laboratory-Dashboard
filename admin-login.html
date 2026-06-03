@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - Ganpati Laboratory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="login-screen" id="loginScreen" style="display: flex;">
+        <div class="login-card">
+            <div class="login-header">
+                <svg class="login-logo" viewBox="0 0 32 32" width="40" height="40" fill="none">
+                    <path
+                        d="M12 4h8v2h-2v10c3.3 1.8 6 5.2 6 9 0 2.2-1.8 4-4 4H12c-2.2 0-4-1.8-4-4 0-3.8 2.7-7.2 6-9V6h-2V4z"
+                        stroke="currentColor" stroke-width="1.8" fill="none" />
+                    <circle cx="16" cy="22" r="3" fill="currentColor" opacity="0.35" />
+                </svg>
+                <h1 id="authTitle">Admin Panel</h1>
+                <p id="authSubtitle">Sign in to manage bookings, reports, and prices.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" value="starterhm@gmail.com" autocomplete="email" required />
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter admin password"
+                        autocomplete="current-password" required />
+                </div>
+                <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+            </form>
+
+            <div class="login-helper" id="loginHelper">
+                <button type="button" class="btn-link" id="forgotPasswordBtn">Forgot password?</button>
+            </div>
+
+            <form id="recoveryForm" hidden>
+                <div class="form-group">
+                    <label for="recoveryPassword">New Password</label>
+                    <input type="password" id="recoveryPassword" placeholder="Enter a new password" minlength="8"
+                        autocomplete="new-password" required />
+                </div>
+                <div class="form-group">
+                    <label for="recoveryConfirmPassword">Confirm Password</label>
+                    <input type="password" id="recoveryConfirmPassword" placeholder="Confirm your new password"
+                        minlength="8" autocomplete="new-password" required />
+                </div>
+                <button type="submit" class="btn-login" id="recoveryBtn">Update Password</button>
+            </form>
+
+            <p class="login-feedback" id="authFeedback" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <script src="site-config.js"></script>
+    <script src="admin-auth.js"></script>
+    <script src="admin-login.js"></script>
+</body>
+
+</html>

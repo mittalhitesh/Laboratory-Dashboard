@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Check and download your lab reports from Ganpati Laboratory." />
+    <title>My Reports - Ganpati Laboratory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="reports.css" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" width="32" height="32" fill="none">
+                    <path
+                        d="M12 4h8v2h-2v10c3.3 1.8 6 5.2 6 9 0 2.2-1.8 4-4 4H12c-2.2 0-4-1.8-4-4 0-3.8 2.7-7.2 6-9V6h-2V4z"
+                        stroke="currentColor" stroke-width="1.8" fill="none" />
+                    <circle cx="16" cy="22" r="3" fill="currentColor" opacity="0.35" />
+                </svg>
+                <span>Ganpati Lab</span>
+            </a>
+            <a href="index.html" class="btn btn-ghost">&larr; Back to Home</a>
+        </div>
+    </nav>
+
+    <main class="reports-page">
+        <div class="container">
+            <div class="reports-hero">
+                <h1>Check Your <span class="gradient-text">Reports</span></h1>
+                <p>Search by phone number or open a direct shared report link.</p>
+            </div>
+
+            <div class="share-banner" id="shareBanner" style="display:none;">
+                <strong id="shareBannerTitle">Shared report opened</strong>
+                <p id="shareBannerText">This page was opened from a direct report link. You can open the report or share this same link again.</p>
+            </div>
+
+            <div class="search-card">
+                <form id="searchForm">
+                    <div class="search-row">
+                        <div class="search-input-wrap">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M4 3h4l2 4-2.5 2A11 11 0 0011 12.5L13 10l4 2v4a1 1 0 01-1 1A15 15 0 013 4a1 1 0 011-1z"
+                                    stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                            <input type="tel" id="phoneInput" placeholder="Enter your phone number (e.g. 9876543210)"
+                                required />
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-search" id="searchBtn">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5" />
+                                <path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <span>Find Reports</span>
+                        </button>
+                    </div>
+                </form>
+                <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="resultsArea" style="display:none;">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Your Reports</h2>
+                    <span class="results-count" id="resultsCount"></span>
+                </div>
+                <div class="reports-list" id="reportsList"></div>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2" opacity="0.3" />
+                    <path d="M16 28c0 0 3 4 8 4s8-4 8-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        opacity="0.3" />
+                    <circle cx="18" cy="20" r="2" fill="currentColor" opacity="0.3" />
+                    <circle cx="30" cy="20" r="2" fill="currentColor" opacity="0.3" />
+                </svg>
+                <h3>No reports found</h3>
+                <p>We couldn't find any reports for this request. Please check the shared link or phone number and try again, or contact the lab.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mini-footer">
+        <div class="container">
+            <p>&copy; 2026 Ganpati Laboratory. <a href="index.html">Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="site-config.js"></script>
+    <script src="reports.js"></script>
+</body>
+
+</html>

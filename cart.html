@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Build your cart and book diagnostic tests with Ganpati Laboratory." />
+  <title>Cart and Booking - Ganpati Laboratory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" width="32" height="32" fill="none">
+          <path d="M12 4h8v2h-2v10c3.3 1.8 6 5.2 6 9 0 2.2-1.8 4-4 4H12c-2.2 0-4-1.8-4-4 0-3.8 2.7-7.2 6-9V6h-2V4z"
+            stroke="currentColor" stroke-width="1.8" fill="none" />
+          <circle cx="16" cy="22" r="3" fill="currentColor" opacity="0.35" />
+        </svg>
+        <span>Ganpati Lab</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#testCatalogue">Tests</a></li>
+        <li><a href="#checkoutPanel">Checkout</a></li>
+        <li><a href="reports.html">My Reports</a></li>
+      </ul>
+      <a href="index.html" class="btn btn-ghost nav-cta">Back to Home</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks"
+        aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="payment-page cart-page">
+    <div class="container">
+      <header class="cart-page-hero">
+        <div>
+          <p class="section-tag">Cart and Booking</p>
+          <h1 class="section-title">Find tests fast,<br /><span class="gradient-text">book without the long scroll.</span></h1>
+        <p class="booking-subtitle">Search tests, add them to a clean cart, and continue with patient details in the sticky checkout panel. Payment now opens in a secure Razorpay checkout that works on desktop and phone web.</p>
+        </div>
+        <div class="cart-hero-badge">
+          <span>Cart Total</span>
+          <strong id="heroCartTotal">Rs. 0</strong>
+        </div>
+      </header>
+
+      <div class="cart-shell">
+        <section class="catalog-panel" id="testCatalogue">
+          <div class="catalog-panel-header">
+            <div>
+              <p class="cart-label">Test Catalogue</p>
+              <h2>Search and add tests</h2>
+            </div>
+            <div class="catalog-count" id="catalogResultCount">0 tests</div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <label class="catalog-search" for="testSearchInput">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"></circle>
+                <path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <input type="search" id="testSearchInput" placeholder="Search test name, code, or category" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="pricing-filters catalog-filters" id="pricingFilters">
+            <button class="filter-btn active" data-filter="all">All Tests</button>
+            <button class="filter-btn" data-filter="popular">Popular</button>
+            <button class="filter-btn" data-filter="package">Packages</button>
+            <button class="filter-btn" data-filter="blood">Blood</button>
+            <button class="filter-btn" data-filter="sugar">Sugar</button>
+            <button class="filter-btn" data-filter="thyroid">Thyroid</button>
+            <button class="filter-btn" data-filter="organ">Organ</button>
+            <button class="filter-btn" data-filter="vitamin">Vitamin</button>
+            <button class="filter-btn" data-filter="fever">Fever</button>
+          </div>
+
+          <div class="catalog-grid-wrap">
+            <div class="pricing-grid catalog-grid" id="pricingGrid">
+              <div class="pricing-loading">Loading prices...</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="checkout-panel" id="checkoutPanel">
+          <div class="checkout-sticky">
+            <section class="cart-panel cart-panel-elevated">
+              <div class="cart-panel-header">
+                <div>
+                  <p class="cart-label">Selected Tests</p>
+                  <h3>Your Cart</h3>
+                </div>
+                <span class="cart-count-badge" id="cartCountBadge">0 tests</span>
+              </div>
+              <div class="cart-items cart-items-compact" id="bookingCartItems">
+                <div class="cart-empty">
+                  <strong>No tests added yet.</strong>
+                  <span>Search and add tests from the left panel.</span>
+                </div>
+              </div>
+              <div class="cart-footer">
+                <div>
+                  <span class="cart-total-label">Estimated Total</span>
+                  <strong class="cart-total-amount" id="bookingCartTotal">Rs. 0</strong>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="clearCartBtn">Clear Cart</button>
+              </div>
+            </section>
+
+            <form class="checkout-form" id="contactForm" novalidate>
+              <section class="checkout-card">
+                <div class="booking-step-label">
+                  <span class="step-badge">1</span>
+                  <span>Patient details</span>
+                </div>
+                <div class="checkout-fields">
+                  <div class="form-group">
+                    <label for="name">Patient Name</label>
+                    <input type="text" id="name" name="name" placeholder="Patient full name" autocomplete="name"
+                      maxlength="60" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" inputmode="numeric"
+                      autocomplete="tel" pattern="[0-9 +()-]{10,15}" maxlength="15" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="patientAge">Age</label>
+                    <input type="number" id="patientAge" name="patientAge" min="0" max="120" placeholder="Age in years"
+                      required />
+                  </div>
+                  <div class="form-group">
+                    <label for="patientGender">Gender</label>
+                    <select id="patientGender" name="patientGender" required>
+                      <option value="">Select gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="collectionType">Collection Preference</label>
+                    <select id="collectionType" name="collectionType" required>
+                      <option value="">Select collection type</option>
+                      <option value="Home Collection">Home Collection</option>
+                      <option value="Visit Lab">Visit Lab</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="fastingStatus">Fasting Status</label>
+                    <select id="fastingStatus" name="fastingStatus" required>
+                      <option value="">Select fasting status</option>
+                      <option value="Yes">Yes, fasting</option>
+                      <option value="No">No</option>
+                      <option value="Not Sure">Not sure</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="preferredDate">Preferred Date</label>
+                    <input type="date" id="preferredDate" name="preferredDate" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="preferredSlot">Preferred Time Slot</label>
+                    <select id="preferredSlot" name="preferredSlot" required>
+                      <option value="">Select time slot</option>
+                      <option value="7 AM - 9 AM">7 AM - 9 AM</option>
+                      <option value="9 AM - 12 PM">9 AM - 12 PM</option>
+                      <option value="12 PM - 3 PM">12 PM - 3 PM</option>
+                      <option value="3 PM - 6 PM">3 PM - 6 PM</option>
+                    </select>
+                  </div>
+                  <div class="form-group checkout-notes">
+                    <label for="patientNotes">Symptoms or Extra Notes</label>
+                    <textarea id="patientNotes" name="patientNotes" rows="4"
+                      placeholder="Optional: mention symptoms, doctor advice, or the address for home collection."></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <section class="checkout-card">
+                <div class="booking-step-label">
+                  <span class="step-badge">2</span>
+                  <span>Continue to payment</span>
+                </div>
+                <div class="checkout-review">
+                  <div class="booking-review-row">
+                    <span>Desktop payment</span>
+                    <strong>Razorpay checkout opens in browser</strong>
+                  </div>
+                  <div class="booking-review-row">
+                    <span>Confirmation</span>
+                    <strong>Payment status refreshes from Razorpay automatically</strong>
+                  </div>
+                </div>
+                <div class="booking-actions">
+                  <button type="submit" class="btn btn-primary btn-lg btn-full" id="bookingSubmitBtn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Continue to Payment</span>
+                  </button>
+                </div>
+                <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
+              </section>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="site-config.js"></script>
+  <script src="cart.js"></script>
+</body>
+
+</html>

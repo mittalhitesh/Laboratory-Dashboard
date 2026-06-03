@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prices - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <!-- â”€â”€â”€ Dashboard â”€â”€â”€ -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <path
+                        d="M12 4h8v2h-2v10c3.3 1.8 6 5.2 6 9 0 2.2-1.8 4-4 4H12c-2.2 0-4-1.8-4-4 0-3.8 2.7-7.2 6-9V6h-2V4z"
+                        stroke="currentColor" stroke-width="1.8" fill="none" />
+                    <circle cx="16" cy="22" r="3" fill="currentColor" opacity="0.35" />
+                </svg>
+                <span>Ganpati Lab</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-bookings.html" class="sidebar-link">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M6 6h6M6 9h6M6 12h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                    Bookings
+                </a>
+                <a href="admin-orders.html" class="sidebar-link">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 5h12M3 9h12M3 13h8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <circle cx="13.5" cy="13.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+                    </svg>
+                    Orders
+                </a>
+                <a href="admin-reports.html" class="sidebar-link">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M4 2h7l5 5v9a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2z" stroke="currentColor"
+                            stroke-width="1.5" />
+                        <path d="M11 2v5h5" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                    Reports
+                </a>
+                <a href="admin-prices.html" class="sidebar-link active">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9 2v14M5 6h8M5 12h8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    Prices
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-link">&larr; Back to Website</a>
+                <button class="btn-logout" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <h2 id="pageTitle">Test Prices</h2>
+                <div class="header-actions">
+                    <span class="admin-name" id="adminEmail"></span>
+                </div>
+            </header>
+
+            <!-- Prices Content -->
+            <div class="tab-content active" id="tabPrices">
+                <div class="reports-header" style="justify-content: flex-end;">
+                    <button class="btn-upload" id="addPriceBtn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Add New Test
+                    </button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table" id="pricesTable">
+                        <thead>
+                            <tr>
+                                <th>Test Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Discount Price</th>
+                                <th>Offer / Badge</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pricesBody">
+                            <tr>
+                                <td colspan="7" class="loading-row">Loading prices...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- â”€â”€â”€ Price Modal â”€â”€â”€ -->
+    <div class="modal-overlay" id="priceModal" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="priceModalTitle">Add/Edit Test</h3>
+                <button class="modal-close" id="priceModalClose">&times;</button>
+            </div>
+            <form id="priceForm">
+                <input type="hidden" id="priceId" />
+                <div class="form-group">
+                    <label for="priceName">Test Name</label>
+                    <input type="text" id="priceName" required />
+                </div>
+                <div class="form-group">
+                    <label for="priceCode">Test Code (unique ID)</label>
+                    <input type="text" id="priceCode" required />
+                </div>
+                <div class="form-group">
+                    <label for="priceCategory">Category</label>
+                    <select id="priceCategory" required>
+                        <option value="blood">Blood</option>
+                        <option value="sugar">Sugar</option>
+                        <option value="thyroid">Thyroid</option>
+                        <option value="organ">Organ</option>
+                        <option value="vitamin">Vitamin</option>
+                        <option value="fever">Fever</option>
+                        <option value="package">Package</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="priceOriginal">Original Price (Rs.)</label>
+                        <input type="number" id="priceOriginal" required />
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="priceDiscounted">Discount Price (Rs.)</label>
+                        <input type="number" id="priceDiscounted" placeholder="Optional" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="priceOffer">Offer Text / Badge</label>
+                    <input type="text" id="priceOffer" placeholder="e.g. 20% OFF or Popular" />
+                </div>
+                <div class="form-group"
+                    style="flex-direction: row; align-items: center; gap: 0.5rem; margin-top: 0.5rem; margin-bottom: 1.5rem;">
+                    <input type="checkbox" id="pricePopular" style="width:auto;" />
+                    <label for="pricePopular" style="margin:0; cursor:pointer;">Mark as Popular</label>
+                </div>
+                <button type="submit" class="btn-login">Save Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="site-config.js"></script>
+    <script src="admin-auth.js"></script>
+    <script src="admin-prices.js"></script>
+</body>
+
+</html>

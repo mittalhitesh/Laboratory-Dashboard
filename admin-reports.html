@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="dashboard" id="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                    <path
+                        d="M12 4h8v2h-2v10c3.3 1.8 6 5.2 6 9 0 2.2-1.8 4-4 4H12c-2.2 0-4-1.8-4-4 0-3.8 2.7-7.2 6-9V6h-2V4z"
+                        stroke="currentColor" stroke-width="1.8" fill="none" />
+                    <circle cx="16" cy="22" r="3" fill="currentColor" opacity="0.35" />
+                </svg>
+                <span>Ganpati Lab</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-bookings.html" class="sidebar-link">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M6 6h6M6 9h6M6 12h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                    Bookings
+                </a>
+                <a href="admin-orders.html" class="sidebar-link">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 5h12M3 9h12M3 13h8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <circle cx="13.5" cy="13.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+                    </svg>
+                    Orders
+                </a>
+                <a href="admin-reports.html" class="sidebar-link active">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M4 2h7l5 5v9a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2z" stroke="currentColor"
+                            stroke-width="1.5" />
+                        <path d="M11 2v5h5" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                    Reports
+                </a>
+                <a href="admin-prices.html" class="sidebar-link">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9 2v14M5 6h8M5 12h8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    Prices
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-link">&larr; Back to Website</a>
+                <button class="btn-logout" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div>
+                    <h2 id="pageTitle">Reports</h2>
+                    <p class="admin-page-note">Generate, upload, and publish patient reports to the website.</p>
+                </div>
+                <div class="header-actions">
+                    <span class="admin-name" id="adminEmail"></span>
+                </div>
+            </header>
+
+            <div class="tab-content active" id="tabReports">
+                <div class="reports-header reports-header-rich">
+                    <div class="reports-header-copy">
+                        <strong>Published Reports</strong>
+                        <span>Website-ready web reports and uploaded files are listed here.</span>
+                    </div>
+                    <div class="report-builder-actions">
+                        <button class="btn-upload" type="button" id="fileUploadBtn">Upload File Report</button>
+                        <button class="btn-upload" type="button" id="uploadBtn">Generate Web Report</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table" id="reportsTable">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Phone</th>
+                                <th>Report Summary</th>
+                                <th>Format</th>
+                                <th>Published</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsBody">
+                            <tr>
+                                <td colspan="6" class="loading-row">Loading reports...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="uploadReportModal" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Upload Report File</h3>
+                <button class="modal-close" id="uploadReportCloseBtn">&times;</button>
+            </div>
+            <form id="uploadReportForm">
+                <div class="form-group">
+                    <label for="uploadReportPatientName">Patient Name</label>
+                    <input type="text" id="uploadReportPatientName" required />
+                </div>
+                <div class="form-group">
+                    <label for="uploadReportPatientPhone">Patient Phone</label>
+                    <input type="tel" id="uploadReportPatientPhone" required />
+                </div>
+                <div class="form-group">
+                    <label for="uploadReportSummary">Report Summary</label>
+                    <input type="text" id="uploadReportSummary" placeholder="CBC, Thyroid Profile, Liver Function Test" required />
+                </div>
+                <div class="form-group">
+                    <label for="uploadReportFile">Report File</label>
+                    <input type="file" id="uploadReportFile" accept=".pdf,.jpg,.jpeg,.png,.html" required />
+                </div>
+                <p class="login-feedback" id="uploadReportStatus" role="status" aria-live="polite"></p>
+                <div class="report-builder-actions">
+                    <button class="btn-action" type="button" id="cancelUploadReportBtn">Cancel</button>
+                    <button class="btn-upload" type="submit" id="uploadReportSubmitBtn">Upload Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="reportBuilderModal" style="display:none;">
+        <div class="modal report-builder-modal">
+            <div class="modal-header">
+                <div class="report-builder-heading">
+                    <h3 id="reportBuilderTitle">Generate Web Report</h3>
+                    <span class="report-builder-reference" id="reportBuilderReference">Draft</span>
+                </div>
+                <button class="modal-close" id="reportBuilderCloseBtn">&times;</button>
+            </div>
+
+            <form id="reportBuilderForm">
+                <div class="report-builder-layout">
+                    <div class="report-builder-column">
+                        <section class="builder-section">
+                            <div class="builder-section-head">
+                                <h4>Lab Details</h4>
+                                <p>These details appear on the published report automatically.</p>
+                            </div>
+                            <div class="builder-grid builder-grid-two">
+                                <div class="form-group">
+                                    <label for="labName">Lab Name</label>
+                                    <input type="text" id="labName" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="labPhone">Phone</label>
+                                    <input type="text" id="labPhone" required />
+                                </div>
+                                <div class="form-group builder-span-two">
+                                    <label for="labAddress">Address</label>
+                                    <textarea id="labAddress" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="labWebsite">Website</label>
+                                    <input type="text" id="labWebsite" placeholder="ganpatilab.in" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="labEmail">Email</label>
+                                    <input type="email" id="labEmail" />
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="builder-section">
+                            <div class="builder-section-head">
+                                <h4>Patient Details</h4>
+                                <p>Add patient and report metadata before publishing.</p>
+                            </div>
+                            <div class="builder-grid builder-grid-two">
+                                <div class="form-group">
+                                    <label for="patientName">Patient Name</label>
+                                    <input type="text" id="patientName" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientPhone">Patient Phone</label>
+                                    <input type="tel" id="patientPhone" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientAge">Age</label>
+                                    <input type="text" id="patientAge" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientGender">Gender</label>
+                                    <input type="text" id="patientGender" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientId">Patient ID</label>
+                                    <input type="text" id="patientId" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="referredBy">Referred By</label>
+                                    <input type="text" id="referredBy" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="sampleCollectedAt">Sample Collected Date</label>
+                                    <input type="date" id="sampleCollectedAt" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="reportPublishedAt">Report Publish Date</label>
+                                    <input type="date" id="reportPublishedAt" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientEmail">Patient Email</label>
+                                    <input type="email" id="patientEmail" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientAddress">Patient Address</label>
+                                    <input type="text" id="patientAddress" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="reportTitle">Report Title</label>
+                                    <input type="text" id="reportTitle" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="reportSubtitle">Report Subtitle</label>
+                                    <input type="text" id="reportSubtitle" />
+                                </div>
+                                <div class="form-group builder-span-two">
+                                    <label for="doctorComment">Doctor Comment / Notes</label>
+                                    <textarea id="doctorComment" rows="4"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="builder-section">
+                            <div class="builder-section-head">
+                                <h4>Select Tests</h4>
+                                <p>Add tests from your Supabase catalogue or insert a custom row.</p>
+                            </div>
+                            <div class="report-catalog-toolbar">
+                                <div class="builder-search-field">
+                                    <input type="text" id="reportTestSearch" placeholder="Search test catalogue" />
+                                </div>
+                                <button class="btn-action" type="button" id="addCustomTestBtn">Add Custom Test</button>
+                            </div>
+                            <div class="report-catalog-list" id="availableTestsList">
+                                <div class="loading-row">Loading test catalogue...</div>
+                            </div>
+                        </section>
+
+                        <section class="builder-section">
+                            <div class="builder-section-head">
+                                <h4>Selected Test Rows</h4>
+                                <p>Fill in result, unit, and reference range for each test.</p>
+                            </div>
+                            <div class="builder-table-wrap">
+                                <table class="data-table builder-result-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Test Name</th>
+                                            <th>Result</th>
+                                            <th>Unit</th>
+                                            <th>Range</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="selectedTestsBody">
+                                        <tr>
+                                            <td colspan="5" class="loading-row">No tests added yet</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="report-builder-column">
+                        <section class="report-preview-panel">
+                            <div class="builder-section-head">
+                                <h4>Live Preview</h4>
+                                <p>The published website report will look like this.</p>
+                            </div>
+                            <iframe id="reportPreviewFrame" title="Report preview"></iframe>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="report-builder-footer">
+                    <p class="login-feedback report-builder-status" id="reportBuilderStatus" role="status" aria-live="polite"></p>
+                    <div class="report-builder-actions">
+                        <button class="btn-action" type="button" id="cancelReportBuilderBtn">Cancel</button>
+                        <button class="btn-action" type="button" id="exportPdfBtn">Export PDF</button>
+                        <button class="btn-upload" type="submit" id="publishReportBtn">Publish Report</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="site-config.js"></script>
+    <script src="admin-auth.js"></script>
+    <script src="admin-reports.js"></script>
+</body>
+
+</html>

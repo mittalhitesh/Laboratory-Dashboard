@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Redirect - Ganpati Laboratory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <main class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <svg class="login-logo" viewBox="0 0 32 32" width="40" height="40" fill="none">
+                    <path
+                        d="M12 4h8v2h-2v10c3.3 1.8 6 5.2 6 9 0 2.2-1.8 4-4 4H12c-2.2 0-4-1.8-4-4 0-3.8 2.7-7.2 6-9V6h-2V4z"
+                        stroke="currentColor" stroke-width="1.8" fill="none" />
+                    <circle cx="16" cy="22" r="3" fill="currentColor" opacity="0.35" />
+                </svg>
+                <h1>Opening Admin Panel</h1>
+                <p id="adminRedirectMessage">Redirecting to the latest admin dashboard...</p>
+            </div>
+            <div class="login-helper">
+                <a href="admin-login.html" class="btn-link">Open admin login manually</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="site-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

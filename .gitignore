@@ -1,0 +1,67 @@
+# local environment files
+.env
+.env.*
+
+# Supabase functions local secrets
+supabase/functions/.env.local
+supabase/functions/.env
+supabase/functions/.env.*
+
+# Node.js dependencies and logs (if npm/yarn is used)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log*
+
+# IDE/editor files
+.vscode/
+.vscode/*
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.DS_Store
+Thumbs.db
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Icon?
+
+# Build / generated output
+dist/
+build/
+.cache/
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Supabase local dev artifacts
+supabase/.netlify/
+.supabase/
+
+# Misc
+*.env.local
+*.env.*.local
+
+# Exclude user-specific or generated binary files
+*.pid
+*.seed
+*.xlsx
+*.pdf
+
+# Ignore hidden project artifacts not part of source control
+*.local
+*.local.*

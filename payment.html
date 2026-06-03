@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Complete your Ganpati Laboratory booking payment securely with Razorpay." />
+  <title>Payment - Ganpati Laboratory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+  <main class="payment-page">
+    <div class="container">
+      <div class="payment-empty" id="paymentEmptyState" hidden>
+        <p class="payment-kicker">Booking Not Found</p>
+        <h1 class="payment-title">We could not find this payment session.</h1>
+        <p class="payment-lead" id="paymentEmptyLead">Please return to the cart page and create the booking again so we can start a secure Razorpay checkout.</p>
+        <a href="cart.html" class="btn btn-primary btn-lg">Go Back to Cart</a>
+      </div>
+
+      <div class="payment-shell" id="paymentShell" hidden>
+        <section class="payment-panel">
+          <p class="payment-kicker">Secure Checkout</p>
+          <h1 class="payment-title">Complete your booking payment with Razorpay.</h1>
+          <p class="payment-lead" id="paymentLeadText">Your booking is ready. Pay securely from desktop or phone, and we will refresh the latest Razorpay status on this page.</p>
+
+          <div class="payment-status-banner" id="paymentStatusBanner">
+            <span class="payment-status-pill" id="paymentStatusPill">Awaiting Payment</span>
+            <strong id="paymentStatusTitle">Ready for checkout</strong>
+            <p id="paymentStatusText">Click the button on the right to open Razorpay Checkout and complete the payment.</p>
+          </div>
+
+          <div class="payment-meta">
+            <div class="payment-chip">
+              <span>Booking ID</span>
+              <strong id="paymentBookingReference">-</strong>
+            </div>
+            <div class="payment-chip">
+              <span>Patient</span>
+              <strong id="paymentPatientName">-</strong>
+            </div>
+            <div class="payment-chip">
+              <span>Phone</span>
+              <strong id="paymentPatientPhone">-</strong>
+            </div>
+            <div class="payment-chip">
+              <span>Collection</span>
+              <strong id="paymentCollectionType">-</strong>
+            </div>
+          </div>
+
+          <div class="payment-summary-card">
+            <h3>Patient Questions</h3>
+            <div class="payment-list">
+              <div class="payment-list-item">
+                <span>Age</span>
+                <strong id="paymentAge">-</strong>
+              </div>
+              <div class="payment-list-item">
+                <span>Gender</span>
+                <strong id="paymentGender">-</strong>
+              </div>
+              <div class="payment-list-item">
+                <span>Fasting</span>
+                <strong id="paymentFastingStatus">-</strong>
+              </div>
+              <div class="payment-list-item">
+                <span>Preferred Slot</span>
+                <strong id="paymentPreferredSlot">-</strong>
+              </div>
+              <div class="payment-list-item">
+                <span>Preferred Date</span>
+                <strong id="paymentPreferredDate">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-summary-card">
+            <h3>Notes for Lab</h3>
+            <p class="payment-hint" id="paymentPatientNotes">No extra notes shared for this booking.</p>
+          </div>
+
+          <div class="payment-summary-card">
+            <h3>How Payment Works</h3>
+            <div class="payment-list">
+              <div class="payment-list-item">
+                <span>1. Checkout</span>
+                <strong>Razorpay opens on this page</strong>
+              </div>
+              <div class="payment-list-item">
+                <span>2. Verification</span>
+                <strong>We verify the payment signature securely</strong>
+              </div>
+              <div class="payment-list-item">
+                <span>3. Confirmation</span>
+                <strong>Status updates here and in admin automatically</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="payment-summary">
+          <div class="payment-qr-card payment-gateway-card">
+            <div class="payment-brand-badge">
+              <span class="payment-brand-dot"></span>
+              <strong>Razorpay Checkout</strong>
+            </div>
+
+            <div>
+              <p class="payment-kicker">Amount Payable</p>
+              <div class="payment-amount" id="paymentAmount">Rs. 0</div>
+            </div>
+
+            <div class="payment-summary-card payment-summary-card-full">
+              <h3>Selected Tests</h3>
+              <div class="payment-list" id="paymentTestList"></div>
+            </div>
+
+            <div class="payment-note-box">
+              <span>Checkout note</span>
+              <strong id="paymentNote">-</strong>
+            </div>
+
+            <div class="payment-copy-row">
+              <div class="payment-copy-field">
+                <span>Razorpay Order ID</span>
+                <strong id="paymentGatewayOrderId">Pending</strong>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyGatewayOrderBtn">Copy</button>
+            </div>
+
+            <div class="payment-copy-row">
+              <div class="payment-copy-field">
+                <span>Razorpay Payment ID</span>
+                <strong id="paymentGatewayPaymentId">Available after payment</strong>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyGatewayPaymentBtn">Copy</button>
+            </div>
+
+            <div class="payment-actions-row">
+              <button type="button" class="btn btn-primary btn-lg btn-full" id="paymentActionBtn">Pay Securely with Razorpay</button>
+              <button type="button" class="btn btn-ghost btn-lg btn-full" id="paymentRefreshBtn">Refresh Payment Status</button>
+            </div>
+
+            <p class="payment-hint" id="paymentHelperText">Razorpay works on desktop and mobile web. If payment finishes in another tab or app, come back here and refresh the status.</p>
+            <p class="booking-status" id="paymentSubmitStatus" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="site-config.js"></script>
+  <script src="payment.js"></script>
+</body>
+
+</html>
